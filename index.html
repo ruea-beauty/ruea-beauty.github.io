@@ -1473,6 +1473,103 @@ body {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- KO / EN language switch ---------- */
+.lang-switch {
+  position: absolute;
+  z-index: 12;
+  top: calc(env(safe-area-inset-top, 0px) + 7px);
+  left: 12px;
+  right: auto;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  height: clamp(24px, 7.2vw, 28px);
+  padding: 0 2px;
+  border-radius: 999px;
+  background: rgba(255, 253, 250, 0.86);
+  border: 1px solid rgba(172, 144, 126, 0.42);
+  box-shadow: 0 2px 10px rgba(92, 67, 51, 0.08);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.lang-btn {
+  position: relative;
+  min-width: 42px;
+  height: 28px;
+  height: clamp(24px, 7.2vw, 28px);
+  padding: 0 8px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font-family: "Barlow Condensed", var(--font-main);
+  font-size: 11.5px;
+  font-size: clamp(10.5px, 3vw, 11.5px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--ink-muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.lang-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4px;
+  bottom: -12px;
+}
+.lang-btn.is-active {
+  color: var(--navy);
+  background: var(--gold-soft);
+  font-weight: 700;
+}
+.lang-div {
+  width: 1px;
+  height: 11px;
+  background: rgba(172, 144, 126, 0.5);
+}
+
+/* English overlay on the hero banner image (covers the Korean greeting baked into hero-bg.jpg) */
+.he-banner-en {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+}
+.he-banner-en text {
+  font-family: "Noto Sans KR", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  fill: #8c7d73;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-anchor: end;
+}
+html[lang="en"] .he-banner-en { display: block; }
+
+/* EN-only helpers */
+.en-address-note {
+  display: none;
+  margin: -4px 2px 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  word-break: keep-all;
+}
+html[lang="en"] .en-address-note { display: block; }
+html[lang="en"] .meb-text { white-space: normal; line-height: 1.34; }
+html[lang="en"] .note-sub { white-space: normal; }
+html[lang="en"] .perk-label { flex-shrink: 1; }
+html[lang="en"] .channel-icons { gap: 14px; }
+html[lang="en"] .quick-nav a { padding: 0 11px; font-size: 12.5px; }
+</style>
 </head>
 <body>
 <div class="page-shell">
@@ -1481,79 +1578,91 @@ body {
   <!-- HERO (Original High-Res Banner + Profile) -->
   <header class="hero-editorial">
     <div class="he-banner-wrap">
-      <img class="he-banner" src="hero-bg.jpg" alt="루에아는 오늘 피부 컨디션에 따른 맞춤 관리로 고객님이 예약해주신 시간동안 최선을 다하겠습니다">
+      <img class="he-banner" src="hero-bg.jpg" alt="루에아는 오늘 피부 컨디션에 따른 맞춤 관리로 고객님이 예약해주신 시간동안 최선을 다하겠습니다" data-en-alt="At RUEA, every treatment is tailored to your skin’s condition today, and we give our very best throughout your reserved time.">
       <div class="he-fade" aria-hidden="true"></div>
+      <svg class="he-banner-en" viewBox="0 0 1080 320" preserveAspectRatio="xMinYMin meet" aria-hidden="true" focusable="false">
+        <rect x="230" y="88" width="800" height="228" fill="#f0e9e3"/>
+        <text x="982" y="140">At RUEA,</text>
+        <text x="982" y="178">each treatment is tailored to your skin today,</text>
+        <text x="982" y="216">we give our very best for the time you’ve reserved.</text>
+        <text x="982" y="290">May it be a moment of gentle comfort and rest.</text>
+      </svg>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true" onclick="setLang('ko')">KO</button>
+      <span class="lang-div" aria-hidden="true"></span>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" onclick="setLang('en')">EN</button>
     </div>
     <div class="he-profile-wrap">
-      <img class="he-avatar" src="profile.jpg" alt="루에아뷰티 원장 프로필">
-      <h1 class="he-brand">루에아뷰티</h1>
+      <img class="he-avatar" src="profile.jpg" alt="루에아뷰티 원장 프로필" data-en-alt="RUEA BEAUTY director profile">
+      <h1 class="he-brand" data-en="RUEA BEAUTY">루에아뷰티</h1>
     </div>
   </header>
 
   <!-- STICKY NAV -->
-  <nav class="quick-nav" aria-label="페이지 메뉴">
-    <a href="#gallery" class="is-active">전후 사진</a>
-    <a href="#menu">시술·가격</a>
-    <a href="#reviews">진짜 후기</a>
-    <a href="#event">이벤트</a>
-    <a href="#location">오시는 길</a>
+  <nav class="quick-nav" aria-label="페이지 메뉴" data-en-aria="Page menu">
+    <a href="#gallery" class="is-active" data-en="Before &amp; After">전후 사진</a>
+    <a href="#menu" data-en="Treatments &amp; Prices">시술·가격</a>
+    <a href="#reviews" data-en="Guest Reviews">진짜 후기</a>
+    <a href="#event" data-en="Events">이벤트</a>
+    <a href="#location" data-en="Directions">오시는 길</a>
   </nav>
 
   <!-- COMPACT EVENT BAR -->
-  <a href="#event" class="mini-event-bar" style="margin-bottom: 6px;" aria-label="27년 1월 이벤트 자세히 보기">
-    <span class="meb-badge">1월</span>
-    <span class="meb-text"><strong>물광필링 1+1 • 수분 관리 산소돔+LED 무료 추가</strong></span>
+  <a href="#event" class="mini-event-bar" style="margin-bottom: 6px;" aria-label="27년 1월 이벤트 자세히 보기" data-en-aria="View January 2027 event details">
+    <span class="meb-badge" data-en="JAN">1월</span>
+    <span class="meb-text" data-en="&lt;strong&gt;Aqua Glow Peel 1+1&lt;/strong&gt; · Free Oxygen Dome + LED with Hydration Care"><strong>물광필링 1+1 • 수분 관리 산소돔+LED 무료 추가</strong></span>
     <span class="meb-arrow">↓</span>
   </a>
-  <a href="#event" class="mini-event-bar" aria-label="첫 방문 이벤트 자세히 보기">
-    <span class="meb-badge">신규</span>
-    <span class="meb-text"><strong>첫 방문 30%</strong> · 수분 42,000원 / 맞춤 69,000원</span>
+  <a href="#event" class="mini-event-bar" aria-label="첫 방문 이벤트 자세히 보기" data-en-aria="View first visit offer details">
+    <span class="meb-badge" data-en="NEW">신규</span>
+    <span class="meb-text" data-en="&lt;strong&gt;First Visit 30% Off&lt;/strong&gt; · Hydration ₩42,000 / Signature Care ₩69,000"><strong>첫 방문 30%</strong> · 수분 42,000원 / 맞춤 69,000원</span>
     <span class="meb-arrow">↓</span>
   </a>
 
   <!-- BEFORE & AFTER GALLERY (3x4) -->
   <section id="gallery" class="section">
     <div class="section-header">
-      <h2 class="section-title">관리 전 · 후</h2>
-      <p class="section-desc">사진을 누르면 크게 확대해 볼 수 있어요.</p>
+      <h2 class="section-title" data-en="Before &amp; After">관리 전 · 후</h2>
+      <p class="section-desc" data-en="Tap a photo to enlarge.">사진을 누르면 크게 확대해 볼 수 있어요.</p>
     </div>
 
     <div class="ba-grid">
-      <button type="button" class="ba-item" onclick="openLightbox(0)" aria-label="관리 전후 사진 1 확대">
-        <img src="ba-05.jpg" alt="블랙헤드 · 모공 정돈 전후 비교">
+      <button type="button" class="ba-item" onclick="openLightbox(0)" aria-label="관리 전후 사진 1 확대" data-en-aria="Enlarge before &amp; after photo 1">
+        <img src="ba-05.jpg" alt="블랙헤드 · 모공 정돈 전후 비교" data-en-alt="Blackhead &amp; pore clearing – before and after">
       </button>
-      <button type="button" class="ba-item" onclick="openLightbox(1)" aria-label="관리 전후 사진 2 확대">
-        <img src="ba-12.jpg" alt="비타토닝 피부톤 · 광채 전후 비교">
+      <button type="button" class="ba-item" onclick="openLightbox(1)" aria-label="관리 전후 사진 2 확대" data-en-aria="Enlarge before &amp; after photo 2">
+        <img src="ba-12.jpg" alt="비타토닝 피부톤 · 광채 전후 비교" data-en-alt="Vita Toning – skin tone and glow, before and after">
       </button>
-      <button type="button" class="ba-item" onclick="openLightbox(2)" aria-label="관리 전후 사진 3 확대">
-        <img src="ba-06.jpg" alt="1:1 맞춤관리 4회차 전후 비교">
+      <button type="button" class="ba-item" onclick="openLightbox(2)" aria-label="관리 전후 사진 3 확대" data-en-aria="Enlarge before &amp; after photo 3">
+        <img src="ba-06.jpg" alt="1:1 맞춤관리 4회차 전후 비교" data-en-alt="1:1 Signature Custom Care, 4th session – before and after">
       </button>
-      <button type="button" class="ba-item" onclick="openLightbox(3)" aria-label="관리 전후 사진 4 확대">
-        <img src="ba-11.jpg" alt="산소테라피 붉은 반응 · 광채 전후 비교">
+      <button type="button" class="ba-item" onclick="openLightbox(3)" aria-label="관리 전후 사진 4 확대" data-en-aria="Enlarge before &amp; after photo 4">
+        <img src="ba-11.jpg" alt="산소테라피 붉은 반응 · 광채 전후 비교" data-en-alt="Oxygen Therapy – redness and glow, before and after">
       </button>
-      <button type="button" class="ba-item" onclick="openLightbox(4)" aria-label="관리 전후 사진 5 확대">
-        <img src="ba-09.jpg" alt="루에아 뷰티 관리 전후 비교">
+      <button type="button" class="ba-item" onclick="openLightbox(4)" aria-label="관리 전후 사진 5 확대" data-en-aria="Enlarge before &amp; after photo 5">
+        <img src="ba-09.jpg" alt="루에아 뷰티 관리 전후 비교" data-en-alt="RUEA BEAUTY treatment – before and after">
       </button>
-      <button type="button" class="ba-item" onclick="openLightbox(5)" aria-label="관리 전후 사진 6 확대">
-        <img src="ba-02.jpg" alt="모공 · 광채 확대 전후 비교">
+      <button type="button" class="ba-item" onclick="openLightbox(5)" aria-label="관리 전후 사진 6 확대" data-en-aria="Enlarge before &amp; after photo 6">
+        <img src="ba-02.jpg" alt="모공 · 광채 확대 전후 비교" data-en-alt="Pores and glow, close-up – before and after">
       </button>
-      <button type="button" class="ba-item" onclick="openLightbox(6)" aria-label="관리 전후 사진 7 확대">
-        <img src="ba-10.jpg" alt="베르도소 열감 진정 전후 비교">
+      <button type="button" class="ba-item" onclick="openLightbox(6)" aria-label="관리 전후 사진 7 확대" data-en-aria="Enlarge before &amp; after photo 7">
+        <img src="ba-10.jpg" alt="베르도소 열감 진정 전후 비교" data-en-alt="Verdoso – heat calming, before and after">
       </button>
-      <button type="button" class="ba-item" onclick="openLightbox(7)" aria-label="관리 전후 사진 8 확대">
-        <img src="ba-04.jpg" alt="피부 광채 · 결 전후 비교">
+      <button type="button" class="ba-item" onclick="openLightbox(7)" aria-label="관리 전후 사진 8 확대" data-en-aria="Enlarge before &amp; after photo 8">
+        <img src="ba-04.jpg" alt="피부 광채 · 결 전후 비교" data-en-alt="Radiance and skin texture – before and after">
       </button>
-      <button type="button" class="ba-item" onclick="openLightbox(8)" aria-label="관리 전후 사진 9 확대">
-        <img src="ba-08.jpg" alt="피부톤 · 탄력 전후 비교">
+      <button type="button" class="ba-item" onclick="openLightbox(8)" aria-label="관리 전후 사진 9 확대" data-en-aria="Enlarge before &amp; after photo 9">
+        <img src="ba-08.jpg" alt="피부톤 · 탄력 전후 비교" data-en-alt="Skin tone and firmness – before and after">
       </button>
-      <button type="button" class="ba-item" onclick="openLightbox(9)" aria-label="관리 전후 사진 10 확대">
-        <img src="ba-07.jpg" alt="비타토닝 광채 케어 전후 비교">
+      <button type="button" class="ba-item" onclick="openLightbox(9)" aria-label="관리 전후 사진 10 확대" data-en-aria="Enlarge before &amp; after photo 10">
+        <img src="ba-07.jpg" alt="비타토닝 광채 케어 전후 비교" data-en-alt="Vita Toning glow care – before and after">
       </button>
-      <button type="button" class="ba-item" onclick="openLightbox(10)" aria-label="관리 전후 사진 11 확대">
-        <img src="ba-01.jpg" alt="모공 · 피부결 확대 전후 비교">
+      <button type="button" class="ba-item" onclick="openLightbox(10)" aria-label="관리 전후 사진 11 확대" data-en-aria="Enlarge before &amp; after photo 11">
+        <img src="ba-01.jpg" alt="모공 · 피부결 확대 전후 비교" data-en-alt="Pores and skin texture, close-up – before and after">
       </button>
-      <button type="button" class="ba-item" onclick="openLightbox(11)" aria-label="관리 전후 사진 12 확대">
-        <img src="ba-03.jpg" alt="물광 피부결 전후 비교">
+      <button type="button" class="ba-item" onclick="openLightbox(11)" aria-label="관리 전후 사진 12 확대" data-en-aria="Enlarge before &amp; after photo 12">
+        <img src="ba-03.jpg" alt="물광 피부결 전후 비교" data-en-alt="Glass-skin texture – before and after">
       </button>
     </div>
   </section>
@@ -1561,21 +1670,21 @@ body {
   <!-- MENU / PRICES -->
   <section id="menu" class="section">
     <div class="section-header">
-      <h2 class="section-title">대표 시술 &amp; 가격 안내</h2>
-      <p class="section-desc">어떤 관리를 받아야 할지 몰라도 괜찮아요. 현재 피부 상태와 고민을 확인한 후, 오늘 피부 컨디션에 맞춰 필요한 관리 방향을 안내해드리고 있습니다.</p>
+      <h2 class="section-title" data-en="Treatments &amp; Pricing">대표 시술 &amp; 가격 안내</h2>
+      <p class="section-desc" data-en="Not sure which treatment you need? We check your skin’s current condition and concerns, then guide you to the care that suits your skin today.">어떤 관리를 받아야 할지 몰라도 괜찮아요. 현재 피부 상태와 고민을 확인한 후, 오늘 피부 컨디션에 맞춰 필요한 관리 방향을 안내해드리고 있습니다.</p>
     </div>
 
     <div class="menu-list">
       <article class="menu-card">
         <div class="menu-top">
           <div>
-            <span class="menu-tag">속건조 충전</span>
-            <h3 class="menu-name">수분관리</h3>
-            <p class="menu-sub">당기고 푸석한 피부에 수분 밸런스를 편안하게 채워 주는 기본 수분 집중 관리</p>
+            <span class="menu-tag" data-en="Hydration Boost">속건조 충전</span>
+            <h3 class="menu-name" data-en="Hydration Care">수분관리</h3>
+            <p class="menu-sub" data-en="An essential, intensive hydration treatment that gently restores moisture balance to tight, dull skin.">당기고 푸석한 피부에 수분 밸런스를 편안하게 채워 주는 기본 수분 집중 관리</p>
           </div>
           <div class="menu-price-box">
-            <div class="menu-price">60,000원</div>
-            <span class="menu-first">첫방문 42,000원</span>
+            <div class="menu-price" data-en="₩60,000">60,000원</div>
+            <span class="menu-first" data-en="First visit ₩42,000">첫방문 42,000원</span>
           </div>
         </div>
       </article>
@@ -1583,72 +1692,72 @@ body {
       <article class="menu-card is-signature">
         <div class="menu-top">
           <div>
-            <span class="menu-tag">시그니처</span>
-            <h3 class="menu-name"><span class="hl-text">피부 컨디션 맞춤관리</span></h3>
-            <p class="menu-sub">매번 달라지는 피부 상태와 복합적인 피부 고민을 고려한 1:1 맞춤관리</p>
+            <span class="menu-tag" data-en="Signature">시그니처</span>
+            <h3 class="menu-name" data-en="&lt;span class=&quot;hl-text&quot;&gt;Signature Custom Care&lt;/span&gt;"><span class="hl-text">피부 컨디션 맞춤관리</span></h3>
+            <p class="menu-sub" data-en="A private 1:1 treatment tailored to your skin’s changing condition and complex concerns.">매번 달라지는 피부 상태와 복합적인 피부 고민을 고려한 1:1 맞춤관리</p>
           </div>
           <div class="menu-price-box">
-            <div class="menu-price">99,000원</div>
-            <span class="menu-first">첫방문 69,000원</span>
+            <div class="menu-price" data-en="₩99,000">99,000원</div>
+            <span class="menu-first" data-en="First visit ₩69,000">첫방문 69,000원</span>
           </div>
         </div>
 
         <div class="subtype-group">
-          <div class="subtype-hint">각 프로그램을 누르면 상세 설명을 볼 수 있어요</div>
+          <div class="subtype-hint" data-en="Tap each program to see details">각 프로그램을 누르면 상세 설명을 볼 수 있어요</div>
 
           <button type="button" class="subtype-item" aria-expanded="false" onclick="toggleSubtype(this)">
             <div class="subtype-head">
-              <span class="subtype-label">스킨디톡스</span>
-              <span class="subtype-right"><span class="subtype-concern">모공청소 · 매끈결</span><svg class="subtype-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+              <span class="subtype-label" data-en="Skin Detox">스킨디톡스</span>
+              <span class="subtype-right"><span class="subtype-concern" data-en="Deep cleanse · Smooth texture">모공청소 · 매끈결</span><svg class="subtype-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
             </div>
-            <div class="subtype-detail">피부 속 노폐물은 깨끗하게 비우고, 필요한 수분과 영양은 탄탄하게 채워 맑고 매끈한 피부로 정돈하는 케어</div>
+            <div class="subtype-detail" data-en="A care that clears impurities deep within the skin, then replenishes moisture and nutrients for a clear, smooth complexion.">피부 속 노폐물은 깨끗하게 비우고, 필요한 수분과 영양은 탄탄하게 채워 맑고 매끈한 피부로 정돈하는 케어</div>
           </button>
 
           <button type="button" class="subtype-item" aria-expanded="false" onclick="toggleSubtype(this)">
             <div class="subtype-head">
-              <span class="subtype-label">베르도소</span>
-              <span class="subtype-right"><span class="subtype-concern">열감 · 진정</span><svg class="subtype-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+              <span class="subtype-label" data-en="Verdoso">베르도소</span>
+              <span class="subtype-right"><span class="subtype-concern" data-en="Heat · Calming">열감 · 진정</span><svg class="subtype-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
             </div>
-            <div class="subtype-detail">바다의 산삼이라 불리는 스피룰리나 성분으로 피부 온도와 붉은기를 낮추고, 예민해진 피부를 진정·안정시키는 장벽 케어</div>
+            <div class="subtype-detail" data-en="A barrier care with spirulina—known as “sea ginseng”—that lowers skin temperature and redness while soothing and calming sensitized skin.">바다의 산삼이라 불리는 스피룰리나 성분으로 피부 온도와 붉은기를 낮추고, 예민해진 피부를 진정·안정시키는 장벽 케어</div>
           </button>
 
           <button type="button" class="subtype-item" aria-expanded="false" onclick="toggleSubtype(this)">
             <div class="subtype-head">
-              <span class="subtype-label">톡프팅</span>
-              <span class="subtype-right"><span class="subtype-concern">탄력 · 늘어진 모공</span><svg class="subtype-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+              <span class="subtype-label" data-en="Tokfting">톡프팅</span>
+              <span class="subtype-right"><span class="subtype-concern" data-en="Firmness · Sagging pores">탄력 · 늘어진 모공</span><svg class="subtype-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
             </div>
-            <div class="subtype-detail">카복시 테라피와 루에아 테크닉으로 피부 순환을 돕고 탄력 저하로 흐트러진 피부 컨디션을 정돈하는 케어</div>
+            <div class="subtype-detail" data-en="A care combining carboxy therapy and RUEA technique to boost circulation and restore skin that has lost firmness.">카복시 테라피와 루에아 테크닉으로 피부 순환을 돕고 탄력 저하로 흐트러진 피부 컨디션을 정돈하는 케어</div>
           </button>
 
           <button type="button" class="subtype-item" aria-expanded="false" onclick="toggleSubtype(this)">
             <div class="subtype-head">
-              <span class="subtype-label">산소테라피</span>
-              <span class="subtype-right"><span class="subtype-concern">촉촉 · 광채</span><svg class="subtype-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+              <span class="subtype-label" data-en="Oxygen Therapy">산소테라피</span>
+              <span class="subtype-right"><span class="subtype-concern" data-en="Hydration · Glow">촉촉 · 광채</span><svg class="subtype-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
             </div>
-            <div class="subtype-detail">건조하고 지친 피부에 산소와 수분을 더해 맑고 촉촉한 광채를 채워 주는 케어</div>
+            <div class="subtype-detail" data-en="A care that infuses dry, tired skin with oxygen and moisture for a clear, dewy glow.">건조하고 지친 피부에 산소와 수분을 더해 맑고 촉촉한 광채를 채워 주는 케어</div>
           </button>
 
           <button type="button" class="subtype-item" aria-expanded="false" onclick="toggleSubtype(this)">
             <div class="subtype-head">
-              <span class="subtype-label">비타토닝</span>
-              <span class="subtype-right"><span class="subtype-concern">칙칙함 · 피부톤</span><svg class="subtype-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+              <span class="subtype-label" data-en="Vita Toning">비타토닝</span>
+              <span class="subtype-right"><span class="subtype-concern" data-en="Dullness · Skin tone">칙칙함 · 피부톤</span><svg class="subtype-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
             </div>
-            <div class="subtype-detail">칙칙하고 불균일한 피부톤을 균일하고 맑은 안색으로 완성하는 닥터제노 프리미엄 케어</div>
+            <div class="subtype-detail" data-en="A premium Dr. Geno care that evens out dull, uneven skin tone for a clear, luminous complexion.">칙칙하고 불균일한 피부톤을 균일하고 맑은 안색으로 완성하는 닥터제노 프리미엄 케어</div>
           </button>
         </div>
 
-        <p style="margin-top: 12px; font-size: 12px; line-height: 1.55; color: var(--ink-muted); word-break: keep-all;">※ 같은 프로그램을 고르셔도 그날의 피부 상태에 따라 관리 과정과 제품이 달라집니다. 오늘 내 피부에 꼭 필요한 케어를 살펴 가장 알맞은 방향으로 맞춰 진행해요.</p>
+        <p style="margin-top: 12px; font-size: 12px; line-height: 1.55; color: var(--ink-muted); word-break: keep-all;" data-en="※ Even with the same program, the process and products may vary with your skin’s condition that day. We assess what your skin truly needs today and tailor the treatment accordingly.">※ 같은 프로그램을 고르셔도 그날의 피부 상태에 따라 관리 과정과 제품이 달라집니다. 오늘 내 피부에 꼭 필요한 케어를 살펴 가장 알맞은 방향으로 맞춰 진행해요.</p>
       </article>
 
       <article class="menu-card">
         <div class="menu-top">
           <div>
-            <span class="menu-tag">피부 상태별</span>
-            <h3 class="menu-name">맞춤 필링</h3>
-            <p class="menu-sub">다양한 필링 중 오늘 내 피부 컨디션에 맞는 솔루션을 골라 각질·피부결·광채를 한 번에 정돈하는 케어</p>
+            <span class="menu-tag" data-en="By Skin Condition">피부 상태별</span>
+            <h3 class="menu-name" data-en="Custom Peel">맞춤 필링</h3>
+            <p class="menu-sub" data-en="We choose the right peel for your skin today—refining dead skin, texture, and radiance all at once.">다양한 필링 중 오늘 내 피부 컨디션에 맞는 솔루션을 골라 각질·피부결·광채를 한 번에 정돈하는 케어</p>
           </div>
           <div class="menu-price-box">
-            <div class="menu-price">99,000원</div>
+            <div class="menu-price" data-en="₩99,000">99,000원</div>
           </div>
         </div>
       </article>
@@ -1656,12 +1765,12 @@ body {
       <article class="menu-card">
         <div class="menu-top">
           <div>
-            <span class="menu-tag">고민별 맞춤 앰플</span>
-            <h3 class="menu-name">스킨부스터</h3>
-            <p class="menu-sub">맞춤형 앰플로 영양과 보습을 밀도 있게 채우는 집중 부스터 케어</p>
+            <span class="menu-tag" data-en="Targeted Ampoule">고민별 맞춤 앰플</span>
+            <h3 class="menu-name" data-en="Skin Booster">스킨부스터</h3>
+            <p class="menu-sub" data-en="An intensive booster that deeply fills the skin with nutrients and moisture using a customized ampoule.">맞춤형 앰플로 영양과 보습을 밀도 있게 채우는 집중 부스터 케어</p>
           </div>
           <div class="menu-price-box">
-            <div class="menu-price">99,000원</div>
+            <div class="menu-price" data-en="₩99,000">99,000원</div>
           </div>
         </div>
       </article>
@@ -1671,26 +1780,26 @@ body {
   <!-- REVIEWS -->
   <section id="reviews" class="section">
     <div class="section-header">
-      <h2 class="section-title">고객님들이 남긴 소중한 후기</h2>
-      <p class="section-desc">네이버 플레이스 별점 4.99 · 방문자 리뷰 144건, 블로그 리뷰 117건에서 모았어요.</p>
+      <h2 class="section-title" data-en="Guest Reviews">고객님들이 남긴 소중한 후기</h2>
+      <p class="section-desc" data-en="Collected from Naver Place — 4.99 stars, 144 visitor reviews, and 117 blog reviews.">네이버 플레이스 별점 4.99 · 방문자 리뷰 144건, 블로그 리뷰 117건에서 모았어요.</p>
     </div>
 
     <div style="margin: 0 0 16px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);">
-      <img src="review-featured.jpg" alt="루에아 뷰티 실제 고객 전후 비교 후기" style="width: 100%; height: auto; display: block;">
+      <img src="review-featured.jpg" alt="루에아 뷰티 실제 고객 전후 비교 후기" data-en-alt="RUEA BEAUTY real client before &amp; after review" style="width: 100%; height: auto; display: block;">
     </div>
 
     <div class="keyword-strip">
-      <span class="kw-chip">맞춤 케어를 잘해줘요 <strong>133</strong></span>
-      <span class="kw-chip">관리 효과가 좋아요 <strong>124</strong></span>
-      <span class="kw-chip">시술이 꼼꼼해요 <strong>109</strong></span>
-      <span class="kw-chip">친절해요 <strong>101</strong></span>
-      <span class="kw-chip">상담이 자세해요 <strong>71</strong></span>
+      <span class="kw-chip" data-en="Great tailored care &lt;strong&gt;133&lt;/strong&gt;">맞춤 케어를 잘해줘요 <strong>133</strong></span>
+      <span class="kw-chip" data-en="Visible results &lt;strong&gt;124&lt;/strong&gt;">관리 효과가 좋아요 <strong>124</strong></span>
+      <span class="kw-chip" data-en="Thorough treatment &lt;strong&gt;109&lt;/strong&gt;">시술이 꼼꼼해요 <strong>109</strong></span>
+      <span class="kw-chip" data-en="Friendly service &lt;strong&gt;101&lt;/strong&gt;">친절해요 <strong>101</strong></span>
+      <span class="kw-chip" data-en="Detailed consultation &lt;strong&gt;71&lt;/strong&gt;">상담이 자세해요 <strong>71</strong></span>
     </div>
 
-    <div class="filter-tabs" role="tablist" aria-label="후기 출처 선택">
-      <button type="button" class="filter-tab is-active" onclick="filterReviews('all', this)">전체</button>
-      <button type="button" class="filter-tab" onclick="filterReviews('naver', this)">네이버</button>
-      <button type="button" class="filter-tab" onclick="filterReviews('kakao', this)">카카오맵</button>
+    <div class="filter-tabs" role="tablist" aria-label="후기 출처 선택" data-en-aria="Filter reviews by source">
+      <button type="button" class="filter-tab is-active" onclick="filterReviews('all', this)" data-en="All">전체</button>
+      <button type="button" class="filter-tab" onclick="filterReviews('naver', this)" data-en="Naver">네이버</button>
+      <button type="button" class="filter-tab" onclick="filterReviews('kakao', this)" data-en="KakaoMap">카카오맵</button>
     </div>
 
     <div class="review-list">
@@ -1698,55 +1807,55 @@ body {
         <div class="review-meta">
           <div>
             <div class="review-author">꼼므뚜아5</div>
-            <div class="review-sub">8번째 방문 · 2026.11.25</div>
+            <div class="review-sub" data-en="8th visit · 2026.11.25">8번째 방문 · 2026.11.25</div>
           </div>
-          <span class="review-source">네이버</span>
+          <span class="review-source" data-en="Naver">네이버</span>
         </div>
-        <p class="review-body">날씨가 추워지니까 피부가 거칠고 화장도 들뜨고 예민해져서 오랜만에 재방문했어요. 요즘 많이 건조한 상태라 수분 위주로 관리받고 평소 쓰는 제품이나 방법도 다시 체크해주셨어요. 무조건 많이 하기보다 지금 피부에 필요한 것부터 해주시는 게 매번 좋아요.</p>
+        <p class="review-body" data-en="When the weather turned cold, my skin got rough, makeup started flaking, and it felt sensitive, so I came back after a long while. My skin has been very dry lately, so we focused on hydration, and they checked the products and routine I normally use. I love that they start with what my skin actually needs instead of piling on treatments.">날씨가 추워지니까 피부가 거칠고 화장도 들뜨고 예민해져서 오랜만에 재방문했어요. 요즘 많이 건조한 상태라 수분 위주로 관리받고 평소 쓰는 제품이나 방법도 다시 체크해주셨어요. 무조건 많이 하기보다 지금 피부에 필요한 것부터 해주시는 게 매번 좋아요.</p>
       </article>
 
       <article class="review-card" data-source="naver">
         <div class="review-meta">
           <div>
             <div class="review-author">rem****</div>
-            <div class="review-sub">3번째 방문 · 2026.11.04</div>
+            <div class="review-sub" data-en="3rd visit · 2026.11.04">3번째 방문 · 2026.11.04</div>
           </div>
-          <span class="review-source">네이버</span>
+          <span class="review-source" data-en="Naver">네이버</span>
         </div>
-        <p class="review-body">벌써 3번째 재방문이에요! 피부가 예민하거나 상태가 안 좋을 때마다 생각나는 곳. 방문할 때마다 상태를 꼼꼼하게 봐주시고 필요한 관리로 맞춰주셔서 믿고 맡기고 있어요. 데콜테랑 두피마사지까지 받고 나면 제대로 쉬다 온 기분이에요.</p>
+        <p class="review-body" data-en="Already my third visit! This is the place I think of whenever my skin is sensitive or acting up. Each time, she carefully checks my skin and tailors the care to what I need, so I trust her completely. With the décolleté and scalp massage included, I leave feeling truly rested.">벌써 3번째 재방문이에요! 피부가 예민하거나 상태가 안 좋을 때마다 생각나는 곳. 방문할 때마다 상태를 꼼꼼하게 봐주시고 필요한 관리로 맞춰주셔서 믿고 맡기고 있어요. 데콜테랑 두피마사지까지 받고 나면 제대로 쉬다 온 기분이에요.</p>
       </article>
 
       <article class="review-card" data-source="naver">
         <div class="review-meta">
           <div>
             <div class="review-author">다콩이야</div>
-            <div class="review-sub">2번째 방문 · 2026.11.20</div>
+            <div class="review-sub" data-en="2nd visit · 2026.11.20">2번째 방문 · 2026.11.20</div>
           </div>
-          <span class="review-source">네이버</span>
+          <span class="review-source" data-en="Naver">네이버</span>
         </div>
-        <p class="review-body">베르도소 관리 덕분인가 진짜 피부 진정됐어요! 자극을 너무 많이 받아서 진정관리만 계속 해주고 있어서 그런지 많이 좋아졌어요. 좁쌀도 들어가고 너무 좋아요. 신혼여행 다녀와서 또 진정시키러 올게요!</p>
+        <p class="review-body" data-en="Maybe it’s thanks to the Verdoso care, but my skin has really calmed down! I’d been very irritated and kept getting soothing treatments, and it has improved so much. The little bumps have settled too—I’m so happy. I’ll come back to calm my skin again after my honeymoon!">베르도소 관리 덕분인가 진짜 피부 진정됐어요! 자극을 너무 많이 받아서 진정관리만 계속 해주고 있어서 그런지 많이 좋아졌어요. 좁쌀도 들어가고 너무 좋아요. 신혼여행 다녀와서 또 진정시키러 올게요!</p>
       </article>
 
       <article class="review-card" data-source="naver">
         <div class="review-meta">
           <div>
             <div class="review-author">놀자언니</div>
-            <div class="review-sub">2번째 방문 · 2026.09.17</div>
+            <div class="review-sub" data-en="2nd visit · 2026.09.17">2번째 방문 · 2026.09.17</div>
           </div>
-          <span class="review-source">네이버</span>
+          <span class="review-source" data-en="Naver">네이버</span>
         </div>
-        <p class="review-body">목까지 꼼꼼하게 관리해주시고 아프지 않게 섬세하게 케어해주셨는데 다음 날 화장도 완전 잘 먹었어요! 카복시(톡프팅) 테라피 받았는데 팩하는 동안 해주시는 시원한 데콜테와 두피마사지까지 곁들여 받으면 진짜 극락이에요.</p>
+        <p class="review-body" data-en="She cared for my skin carefully all the way down to my neck, so gently and painlessly, and the next day my makeup sat perfectly. I had the carboxy (Tokfting) therapy, and the cool décolleté and scalp massage during the mask is pure bliss.">목까지 꼼꼼하게 관리해주시고 아프지 않게 섬세하게 케어해주셨는데 다음 날 화장도 완전 잘 먹었어요! 카복시(톡프팅) 테라피 받았는데 팩하는 동안 해주시는 시원한 데콜테와 두피마사지까지 곁들여 받으면 진짜 극락이에요.</p>
       </article>
 
       <article class="review-card" data-source="naver">
         <div class="review-meta">
           <div>
             <div class="review-author">콩3561</div>
-            <div class="review-sub">1번째 방문 · 2026.11.05</div>
+            <div class="review-sub" data-en="1st visit · 2026.11.05">1번째 방문 · 2026.11.05</div>
           </div>
-          <span class="review-source">네이버</span>
+          <span class="review-source" data-en="Naver">네이버</span>
         </div>
-        <p class="review-body">뷰티샵 처음이라 낯설었는데 원장님께서 쉽게 이해할 수 있게 설명해주시고 홈케어 방법부터 루틴까지 수정해주셔서 정말 좋았어요. 비타케어라인으로 받았는데 정말 안색이 맑아지고 피부에 탱글광이 돌아서 얼른 또 받으러 가고 싶어요!</p>
+        <p class="review-body" data-en="It was my first time at a beauty salon and everything felt new, but she explained it all so clearly and even adjusted my home-care routine for me—I really appreciated it. I had the Vita care line, and my complexion became so clear and my skin got that bouncy glow. I can’t wait to go back!">뷰티샵 처음이라 낯설었는데 원장님께서 쉽게 이해할 수 있게 설명해주시고 홈케어 방법부터 루틴까지 수정해주셔서 정말 좋았어요. 비타케어라인으로 받았는데 정말 안색이 맑아지고 피부에 탱글광이 돌아서 얼른 또 받으러 가고 싶어요!</p>
       </article>
 
       <article class="review-card" data-source="kakao">
@@ -1755,56 +1864,56 @@ body {
             <div class="review-author">조아라</div>
             <div class="review-sub">2026.08.30</div>
           </div>
-          <span class="review-source">카카오맵</span>
+          <span class="review-source" data-en="KakaoMap">카카오맵</span>
         </div>
-        <p class="review-body">피부관리 받을 곳 찾다가 방문했는데 편하고 좋았어요. 상담도 꼼꼼하게 해주시고 관리도 조용하게 받을 수 있는 곳이었어요! 매장도 깔끔하고 아늑해서 다음에 또 방문할 것 같아요^^</p>
+        <p class="review-body" data-en="I found this place while looking for a skin care salon, and it was so comfortable and lovely. They gave a thorough consultation, and the treatment was peaceful and quiet. The space is clean and cozy, so I’ll definitely be back^^">피부관리 받을 곳 찾다가 방문했는데 편하고 좋았어요. 상담도 꼼꼼하게 해주시고 관리도 조용하게 받을 수 있는 곳이었어요! 매장도 깔끔하고 아늑해서 다음에 또 방문할 것 같아요^^</p>
       </article>
     </div>
 
     <div class="more-link-row">
-      <a class="text-link" href="https://m.place.naver.com/place/2044928957/review/visitor">네이버 플레이스에서 후기 더 보기 →</a>
+      <a class="text-link" href="https://m.place.naver.com/place/2044928957/review/visitor" data-en="See more reviews on Naver Place →">네이버 플레이스에서 후기 더 보기 →</a>
     </div>
   </section>
 
   <!-- EVENT SECTION -->
   <section id="event" class="section">
     <div class="section-header">
-      <h2 class="section-title">이벤트</h2>
+      <h2 class="section-title" data-en="Events">이벤트</h2>
     </div>
 
     <div class="event-inline-card">
       <div class="ep-header">
         <div class="ep-eyebrow">2027 JANUARY EVENT</div>
-        <h3 class="ep-title">새해 맞이 1월 이벤트</h3>
-        <div class="ep-period">01.01 – 01.31 · 1월 한정</div>
+        <h3 class="ep-title" data-en="New Year January Event">새해 맞이 1월 이벤트</h3>
+        <div class="ep-period" data-en="01.01 – 01.31 · January only">01.01 – 01.31 · 1월 한정</div>
       </div>
       <div class="ep-body">
         <div class="ep-row">
           <div class="ep-top-row">
-            <div class="ep-label"><span class="ep-num">01</span>닥터배 물광필링 · 1+1</div>
-            <span class="ep-pill">묵은 각질 정돈 → 속광 케어</span>
+            <div class="ep-label" data-en="&lt;span class=&quot;ep-num&quot;&gt;01&lt;/span&gt;Dr. Bae Aqua Glow Peel · 1+1"><span class="ep-num">01</span>닥터배 물광필링 · 1+1</div>
+            <span class="ep-pill" data-en="Refines dead skin → Inner glow">묵은 각질 정돈 → 속광 케어</span>
           </div>
-          <div class="ep-main">물광필링 받으면 수분관리 1회 더</div>
-          <div class="ep-sub">PHA + 식물 유래 엑소좀 6세대 소프트 필링으로,<br>묵은 각질은 정돈하고 맨얼굴에도 은은하게 빛나는 속광케어</div>
+          <div class="ep-main" data-en="Get one extra Hydration Care with Aqua Glow Peel">물광필링 받으면 수분관리 1회 더</div>
+          <div class="ep-sub" data-en="A 6th-generation soft peel with PHA + plant-derived exosomes that refines dead skin and leaves bare skin with a subtle inner glow">PHA + 식물 유래 엑소좀 6세대 소프트 필링으로,<br>묵은 각질은 정돈하고 맨얼굴에도 은은하게 빛나는 속광케어</div>
           <div class="ep-price-row">
-            <div class="ep-deal-text">
+            <div class="ep-deal-text" data-en="January only · Hydration Care included (2 sessions total) &lt;span class=&quot;ep-deal-note&quot;&gt;(visit within 7 days after the peel)&lt;/span&gt;">
               1월 한정 · 수분관리 포함 (총 2회)
               <span class="ep-deal-note">(필링 후 7일 이내 방문)</span>
             </div>
             <div class="ep-price-stack">
-              <span class="ep-strike-price">159,000원</span>
-              <span class="ep-big-price">99,000원</span>
+              <span class="ep-strike-price" data-en="₩159,000">159,000원</span>
+              <span class="ep-big-price" data-en="₩99,000">99,000원</span>
             </div>
           </div>
         </div>
         <div class="ep-row">
-          <div class="ep-label"><span class="ep-num">02</span>수분관리</div>
-          <div class="ep-main">산소돔 + LED 무료 추가</div>
-          <div class="ep-sub" style="margin-top: 1px;">겨울철 수분 · 광채 · 진정케어까지 한 번에</div>
+          <div class="ep-label" data-en="&lt;span class=&quot;ep-num&quot;&gt;02&lt;/span&gt;Hydration Care"><span class="ep-num">02</span>수분관리</div>
+          <div class="ep-main" data-en="Free Oxygen Dome + LED">산소돔 + LED 무료 추가</div>
+          <div class="ep-sub" style="margin-top: 1px;" data-en="Winter hydration, glow, and soothing care all at once">겨울철 수분 · 광채 · 진정케어까지 한 번에</div>
           <div class="ep-price-row" style="margin-top: 6px; justify-content: flex-end;">
             <div class="ep-price-stack">
-              <span class="ep-big-price">60,000원</span>
-              <span class="ep-first-under">(첫방문 42,000)</span>
+              <span class="ep-big-price" data-en="₩60,000">60,000원</span>
+              <span class="ep-first-under" data-en="(First visit ₩42,000)">(첫방문 42,000)</span>
             </div>
           </div>
         </div>
@@ -1814,34 +1923,34 @@ body {
     <div class="extra-perks">
       <div class="perk-row">
         <div class="perk-head">
-          <div class="perk-title">첫 방문 30%</div>
-          <span class="perk-badge">신규</span>
+          <div class="perk-title" data-en="First Visit 30% Off">첫 방문 30%</div>
+          <span class="perk-badge" data-en="NEW">신규</span>
         </div>
         <div class="perk-lines">
           <div class="perk-line">
-            <span class="perk-label">수분관리</span>
-            <span class="perk-val"><span class="was">60,000</span><span class="arrow">→</span><span class="now">42,000원</span></span>
+            <span class="perk-label" data-en="Hydration Care">수분관리</span>
+            <span class="perk-val" data-en="&lt;span class=&quot;was&quot;&gt;₩60,000&lt;/span&gt;&lt;span class=&quot;arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;now&quot;&gt;₩42,000&lt;/span&gt;"><span class="was">60,000</span><span class="arrow">→</span><span class="now">42,000원</span></span>
           </div>
           <div class="perk-line">
-            <span class="perk-label">맞춤관리</span>
-            <span class="perk-val"><span class="was">99,000</span><span class="arrow">→</span><span class="now">69,000원</span></span>
+            <span class="perk-label" data-en="Signature Care">맞춤관리</span>
+            <span class="perk-val" data-en="&lt;span class=&quot;was&quot;&gt;₩99,000&lt;/span&gt;&lt;span class=&quot;arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;now&quot;&gt;₩69,000&lt;/span&gt;"><span class="was">99,000</span><span class="arrow">→</span><span class="now">69,000원</span></span>
           </div>
         </div>
       </div>
 
       <div class="perk-row">
         <div class="perk-head">
-          <div class="perk-title">재방문 혜택 &amp; 포토 리뷰</div>
-          <span class="perk-badge">상시</span>
+          <div class="perk-title" data-en="Revisit &amp; Photo Review Perks">재방문 혜택 &amp; 포토 리뷰</div>
+          <span class="perk-badge" data-en="ALWAYS">상시</span>
         </div>
         <div class="perk-lines">
           <div class="perk-line">
-            <span class="perk-label">재방문 시 <span style="font-size: 11px; color: var(--ink-muted); font-weight: 400;">(1인 1회)</span></span>
-            <span class="perk-val" style="font-weight: 400;">맞춤관리 1만원 할인<br>수분관리 5천원 할인</span>
+            <span class="perk-label" data-en="On revisit &lt;span style=&quot;font-size: 11px; color: var(--ink-muted); font-weight: 400;&quot;&gt;(once per person)&lt;/span&gt;">재방문 시 <span style="font-size: 11px; color: var(--ink-muted); font-weight: 400;">(1인 1회)</span></span>
+            <span class="perk-val" style="font-weight: 400;" data-en="Signature Care ₩10,000 off&lt;br&gt;Hydration Care ₩5,000 off">맞춤관리 1만원 할인<br>수분관리 5천원 할인</span>
           </div>
           <div class="perk-line">
-            <span class="perk-label">포토리뷰 작성 시</span>
-            <span class="perk-val" style="font-weight: 400;">프리미엄 마스크팩 증정</span>
+            <span class="perk-label" data-en="With a photo review">포토리뷰 작성 시</span>
+            <span class="perk-val" style="font-weight: 400;" data-en="Free premium sheet mask">프리미엄 마스크팩 증정</span>
           </div>
         </div>
       </div>
@@ -1851,17 +1960,17 @@ body {
   <!-- HOURS -->
   <section id="hours" class="section">
     <div class="section-header">
-      <h2 class="section-title">영업시간</h2>
-      <p class="section-desc">직장인분들도 퇴근 후와 주말에 편하게 다녀가실 수 있어요.</p>
+      <h2 class="section-title" data-en="Hours">영업시간</h2>
+      <p class="section-desc" data-en="Open after work and on weekends—easy to visit even on a busy schedule.">직장인분들도 퇴근 후와 주말에 편하게 다녀가실 수 있어요.</p>
     </div>
 
     <div class="hours-card">
       <div class="hours-row is-closed">
-        <span class="hours-day">월요일</span>
-        <span class="hours-val">정기휴무</span>
+        <span class="hours-day" data-en="Monday">월요일</span>
+        <span class="hours-val" data-en="Closed">정기휴무</span>
       </div>
       <div class="hours-row">
-        <span class="hours-day">화 – 일</span>
+        <span class="hours-day" data-en="Tue – Sun">화 – 일</span>
         <span class="hours-val">11:00 – 21:00</span>
       </div>
     </div>
@@ -1870,23 +1979,24 @@ body {
   <!-- LOCATION -->
   <section id="location" class="section">
     <div class="section-header">
-      <h2 class="section-title">찾아오는 길</h2>
-      <p class="section-desc">지도 버튼을 누르면 바로 길찾기가 열려요.</p>
+      <h2 class="section-title" data-en="Directions">찾아오는 길</h2>
+      <p class="section-desc" data-en="Tap a map button to open directions right away.">지도 버튼을 누르면 바로 길찾기가 열려요.</p>
     </div>
 
     <div style="margin: 0 0 12px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);">
-      <img src="directions.jpg" alt="루에아 뷰티 찾아오는 길 약도" style="width: 100%; height: auto; display: block;">
+      <img src="directions.jpg" alt="루에아 뷰티 찾아오는 길 약도" data-en-alt="RUEA BEAUTY location map" style="width: 100%; height: auto; display: block;">
     </div>
+    <p class="en-address-note">1F, 14-17 Sangmuowol-ro 3beon-gil, Seo-gu, Gwangju (Ssangchon-dong) · 859m from Uncheon Stn Exit 3</p>
 
     <div class="map-buttons">
-      <a class="btn btn-naver" href="https://map.naver.com/p/entry/place/2044928957">네이버지도 열기</a>
-      <a class="btn btn-kakao" href="https://map.kakao.com/link/search/%EB%A3%A8%EC%97%90%EC%95%84%20%EB%B7%B0%ED%8B%B0">카카오맵 열기</a>
+      <a class="btn btn-naver" href="https://map.naver.com/p/entry/place/2044928957" data-en="Open Naver Map">네이버지도 열기</a>
+      <a class="btn btn-kakao" href="https://map.kakao.com/link/search/%EB%A3%A8%EC%97%90%EC%95%84%20%EB%B7%B0%ED%8B%B0" data-en="Open KakaoMap">카카오맵 열기</a>
     </div>
 
     <div class="guide-list">
       <div class="guide-item">
-        <div class="guide-title">주차 · 편의 · 결제</div>
-        <div class="guide-text">매장 앞 주차 가능 · 반려동물 동반 가능 · 무선 인터넷 · 제로페이, 카카오페이, 광주상생카드, 온누리상품권 사용 가능</div>
+        <div class="guide-title" data-en="Parking · Amenities · Payment">주차 · 편의 · 결제</div>
+        <div class="guide-text" data-en="Parking in front of the shop · Pet-friendly · Wi-Fi · ZeroPay, KakaoPay, Gwangju Sangsaeng Card, and Onnuri Gift Certificate accepted">매장 앞 주차 가능 · 반려동물 동반 가능 · 무선 인터넷 · 제로페이, 카카오페이, 광주상생카드, 온누리상품권 사용 가능</div>
       </div>
     </div>
   </section>
@@ -1894,40 +2004,40 @@ body {
   <!-- BLOG NOTES / HOMECARE -->
   <section id="notes" class="section">
     <div class="section-header">
-      <h2 class="section-title">네이버 블로그</h2>
-      <p class="section-desc">방문 전 체크 포인트와 원장님 홈케어 이야기를 모았어요.</p>
+      <h2 class="section-title" data-en="Naver Blog">네이버 블로그</h2>
+      <p class="section-desc" data-en="Pre-visit tips and the director’s home-care notes, all in one place.">방문 전 체크 포인트와 원장님 홈케어 이야기를 모았어요.</p>
     </div>
 
     <div class="note-list">
       <a class="note-card" href="https://m.blog.naver.com/PostView.naver?blogId=ruea_beauty&logNo=224417686308">
-        <span class="note-tag">첫 방문</span>
+        <span class="note-tag" data-en="First Visit">첫 방문</span>
         <div class="note-body">
-          <div class="note-title">루에아 뷰티, 처음 방문하신다면</div>
-          <div class="note-sub">어떤 관리를 받아야 할지 몰라도 괜찮아요 · 방문 전 안내</div>
+          <div class="note-title" data-en="Visiting RUEA BEAUTY for the first time?">루에아 뷰티, 처음 방문하신다면</div>
+          <div class="note-sub" data-en="Not sure which treatment to choose? · Before you visit">어떤 관리를 받아야 할지 몰라도 괜찮아요 · 방문 전 안내</div>
         </div>
         <span class="note-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="note-card" href="https://m.blog.naver.com/PostView.naver?blogId=ruea_beauty&logNo=224506477302">
-        <span class="note-tag">홈케어</span>
+        <span class="note-tag" data-en="Home Care">홈케어</span>
         <div class="note-body">
-          <div class="note-title">겨울철, 피부관리만큼 중요한 홈케어</div>
-          <div class="note-sub">피부 타입이 아닌 오늘의 컨디션에 맞춘 일상 루틴</div>
+          <div class="note-title" data-en="Winter home care—just as important as your treatments">겨울철, 피부관리만큼 중요한 홈케어</div>
+          <div class="note-sub" data-en="A daily routine for today’s condition, not just your skin type">피부 타입이 아닌 오늘의 컨디션에 맞춘 일상 루틴</div>
         </div>
         <span class="note-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="note-card" href="https://m.blog.naver.com/PostView.naver?blogId=ruea_beauty&logNo=224530596357">
-        <span class="note-tag">추천템</span>
+        <span class="note-tag" data-en="Pick">추천템</span>
         <div class="note-body">
-          <div class="note-title">선크림 대신 선앰플? UV 셀 선앰플</div>
-          <div class="note-sub">눈 시림·답답함 없이 편안한 에스테틱 원장 추천 선케어</div>
+          <div class="note-title" data-en="Sun ampoule instead of sunscreen? UV Cell Sun Ampoule">선크림 대신 선앰플? UV 셀 선앰플</div>
+          <div class="note-sub" data-en="Comfortable sun care with no stinging or heaviness, recommended by the aesthetician">눈 시림·답답함 없이 편안한 에스테틱 원장 추천 선케어</div>
         </div>
         <span class="note-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="note-card" href="https://m.blog.naver.com/PostView.naver?blogId=ruea_beauty&logNo=224512182026">
-        <span class="note-tag">홍조·민감</span>
+        <span class="note-tag" data-en="Redness">홍조·민감</span>
         <div class="note-body">
-          <div class="note-title">만성홍반·민감 피부를 위한 닥터제노 C.R</div>
-          <div class="note-sub">열감과 반복되는 붉은 기를 살피는 맞춤 트리트먼트</div>
+          <div class="note-title" data-en="Dr. Geno C.R for chronic redness &amp;amp; sensitive skin">만성홍반·민감 피부를 위한 닥터제노 C.R</div>
+          <div class="note-sub" data-en="A tailored treatment for heat and recurring redness">열감과 반복되는 붉은 기를 살피는 맞춤 트리트먼트</div>
         </div>
         <span class="note-arrow" aria-hidden="true">↗</span>
       </a>
@@ -1937,37 +2047,37 @@ body {
   <!-- CHANNELS -->
   <section class="section" style="border-bottom: none; padding-top: 22px; padding-bottom: 24px;">
     <div class="section-header" style="text-align: center; margin-bottom: 14px;">
-      <h2 class="section-title" style="font-size: 14px; font-weight: 600; color: var(--ink-secondary);">루에아 뷰티 공식 채널</h2>
+      <h2 class="section-title" style="font-size: 14px; font-weight: 600; color: var(--ink-secondary);" data-en="RUEA BEAUTY Official Channels">루에아 뷰티 공식 채널</h2>
     </div>
     <div class="channel-icons">
-      <a class="channel-icon-item" href="https://m.place.naver.com/place/2044928957/booking" aria-label="네이버 예약">
+      <a class="channel-icon-item" href="https://m.place.naver.com/place/2044928957/booking" aria-label="네이버 예약" data-en-aria="Naver Booking">
         <span class="ci-circle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         </span>
-        <span>네이버 예약</span>
+        <span data-en="Naver Booking">네이버 예약</span>
       </a>
-      <a class="channel-icon-item" href="https://pf.kakao.com/_YPxiqX" aria-label="카카오톡 채널">
+      <a class="channel-icon-item" href="https://pf.kakao.com/_YPxiqX" aria-label="카카오톡 채널" data-en-aria="KakaoTalk Channel">
         <span class="ci-circle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         </span>
-        <span>카카오톡</span>
+        <span data-en="KakaoTalk">카카오톡</span>
       </a>
-      <a class="channel-icon-item" href="https://www.instagram.com/ruea.beauty" aria-label="인스타그램">
+      <a class="channel-icon-item" href="https://www.instagram.com/ruea.beauty" aria-label="인스타그램" data-en-aria="Instagram">
         <span class="ci-circle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
         </span>
-        <span>인스타그램</span>
+        <span data-en="Instagram">인스타그램</span>
       </a>
-      <a class="channel-icon-item" href="https://m.blog.naver.com/ruea_beauty" aria-label="네이버 블로그">
+      <a class="channel-icon-item" href="https://m.blog.naver.com/ruea_beauty" aria-label="네이버 블로그" data-en-aria="Naver Blog">
         <span class="ci-circle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         </span>
-        <span>블로그</span>
+        <span data-en="Blog">블로그</span>
       </a>
     </div>
   </section>
 
-  <footer class="footer">
+  <footer class="footer" data-en="RUEA BEAUTY&lt;br&gt;&#10;    1F, 14-17 Sangmuowol-ro 3beon-gil, Seo-gu, Gwangju (Ssangchon-dong)&lt;br&gt;&#10;    0507-1341-1559 · By appointment only · Private 1:1 skin care">
     루에아 뷰티 (RUEA BEAUTY)<br>
     전남광주통합특별시 서구 상무오월로3번길 14-17, 1층 · 0507-1341-1559<br>
     100% 예약제 · 1인 프라이빗 피부관리
@@ -1977,11 +2087,11 @@ body {
 <!-- STICKY BOTTOM ACTION BAR -->
 <div class="bottom-bar">
   <div class="bottom-bar-inner">
-    <a class="icon-call-btn" href="tel:050713411559" aria-label="전화하기">
+    <a class="icon-call-btn" href="tel:050713411559" aria-label="전화하기" data-en-aria="Call">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
     </a>
-    <a class="btn btn-primary" href="https://m.place.naver.com/place/2044928957/booking">네이버 예약</a>
-    <a class="btn btn-kakao" href="https://pf.kakao.com/_YPxiqX">카톡 문의</a>
+    <a class="btn btn-primary" href="https://m.place.naver.com/place/2044928957/booking" data-en="Book on Naver">네이버 예약</a>
+    <a class="btn btn-kakao" href="https://pf.kakao.com/_YPxiqX" data-en="KakaoTalk">카톡 문의</a>
   </div>
 </div>
 
@@ -1990,46 +2100,46 @@ body {
 <div id="event-popup" class="event-popup-backdrop" role="dialog" aria-modal="true" aria-labelledby="ep-heading">
   <div class="event-popup-card">
     <div class="ep-header">
-      <button type="button" class="ep-close" aria-label="닫기" onclick="closeEventPopup(false)">×</button>
+      <button type="button" class="ep-close" aria-label="닫기" data-en-aria="Close" onclick="closeEventPopup(false)">×</button>
       <div class="ep-eyebrow">2027 JANUARY EVENT</div>
-      <h2 id="ep-heading" class="ep-title">새해 맞이 1월 이벤트</h2>
-      <div class="ep-period">01.01 – 01.31 · 1월 한정</div>
+      <h2 id="ep-heading" class="ep-title" data-en="New Year January Event">새해 맞이 1월 이벤트</h2>
+      <div class="ep-period" data-en="01.01 – 01.31 · January only">01.01 – 01.31 · 1월 한정</div>
     </div>
     <div class="ep-body">
       <div class="ep-row">
         <div class="ep-top-row">
-          <div class="ep-label"><span class="ep-num">01</span>닥터배 물광필링 · 1+1</div>
-          <span class="ep-pill">묵은 각질 정돈 → 속광 케어</span>
+          <div class="ep-label" data-en="&lt;span class=&quot;ep-num&quot;&gt;01&lt;/span&gt;Dr. Bae Aqua Glow Peel · 1+1"><span class="ep-num">01</span>닥터배 물광필링 · 1+1</div>
+          <span class="ep-pill" data-en="Refines dead skin → Inner glow">묵은 각질 정돈 → 속광 케어</span>
         </div>
-        <div class="ep-main">물광필링 받으면 수분관리 1회 더</div>
-        <div class="ep-sub">PHA + 식물 유래 엑소좀 6세대 소프트 필링으로,<br>묵은 각질은 정돈하고 맨얼굴에도 은은하게 빛나는 속광케어</div>
+        <div class="ep-main" data-en="Get one extra Hydration Care with Aqua Glow Peel">물광필링 받으면 수분관리 1회 더</div>
+        <div class="ep-sub" data-en="A 6th-generation soft peel with PHA + plant-derived exosomes that refines dead skin and leaves bare skin with a subtle inner glow">PHA + 식물 유래 엑소좀 6세대 소프트 필링으로,<br>묵은 각질은 정돈하고 맨얼굴에도 은은하게 빛나는 속광케어</div>
         <div class="ep-price-row">
-          <div class="ep-deal-text">
-            1월 한정 · 수분관리 포함 (총 2회)
-            <span class="ep-deal-note">(필링 후 7일 이내 방문)</span>
-          </div>
+          <div class="ep-deal-text" data-en="January only · Hydration Care included (2 sessions total) &lt;span class=&quot;ep-deal-note&quot;&gt;(visit within 7 days after the peel)&lt;/span&gt;">
+              1월 한정 · 수분관리 포함 (총 2회)
+              <span class="ep-deal-note">(필링 후 7일 이내 방문)</span>
+            </div>
           <div class="ep-price-stack">
-            <span class="ep-strike-price">159,000원</span>
-            <span class="ep-big-price">99,000원</span>
+            <span class="ep-strike-price" data-en="₩159,000">159,000원</span>
+            <span class="ep-big-price" data-en="₩99,000">99,000원</span>
           </div>
         </div>
       </div>
       <div class="ep-row">
-        <div class="ep-label"><span class="ep-num">02</span>수분관리</div>
-        <div class="ep-main">산소돔 + LED 무료 추가</div>
-        <div class="ep-sub" style="margin-top: 1px;">겨울철 수분 · 광채 · 진정케어까지 한 번에</div>
+        <div class="ep-label" data-en="&lt;span class=&quot;ep-num&quot;&gt;02&lt;/span&gt;Hydration Care"><span class="ep-num">02</span>수분관리</div>
+        <div class="ep-main" data-en="Free Oxygen Dome + LED">산소돔 + LED 무료 추가</div>
+        <div class="ep-sub" style="margin-top: 1px;" data-en="Winter hydration, glow, and soothing care all at once">겨울철 수분 · 광채 · 진정케어까지 한 번에</div>
         <div class="ep-price-row" style="margin-top: 6px; justify-content: flex-end;">
           <div class="ep-price-stack">
-            <span class="ep-big-price">60,000원</span>
-            <span class="ep-first-under">(첫방문 42,000)</span>
+            <span class="ep-big-price" data-en="₩60,000">60,000원</span>
+            <span class="ep-first-under" data-en="(First visit ₩42,000)">(첫방문 42,000)</span>
           </div>
         </div>
       </div>
-      <a class="ep-cta" href="https://m.place.naver.com/place/2044928957/booking">네이버 예약하기 →</a>
+      <a class="ep-cta" href="https://m.place.naver.com/place/2044928957/booking" data-en="Book on Naver →">네이버 예약하기 →</a>
       <div class="ep-footer">
-        <button type="button" class="ep-footer-btn is-underline" onclick="closeEventPopup(true)">오늘 그만 보기</button>
+        <button type="button" class="ep-footer-btn is-underline" onclick="closeEventPopup(true)" data-en="Don't show today">오늘 그만 보기</button>
         <span class="ep-footer-div" aria-hidden="true"></span>
-        <button type="button" class="ep-footer-btn" onclick="closeEventPopup(false)">닫기</button>
+        <button type="button" class="ep-footer-btn" onclick="closeEventPopup(false)" data-en="Close">닫기</button>
       </div>
     </div>
   </div>
@@ -2464,17 +2574,94 @@ body {
   }
 </style>
 
-<div id="ba-lightbox" class="ba-lightbox" role="dialog" aria-modal="true" aria-label="관리 전후 사진 확대 보기" onclick="if (event.target === this) closeLightbox();">
-  <button type="button" class="ba-lb-close" onclick="closeLightbox()" aria-label="닫기">×</button>
+<div id="ba-lightbox" class="ba-lightbox" role="dialog" aria-modal="true" aria-label="관리 전후 사진 확대 보기" data-en-aria="View before &amp; after photos enlarged" onclick="if (event.target === this) closeLightbox();">
+  <button type="button" class="ba-lb-close" onclick="closeLightbox()" aria-label="닫기" data-en-aria="Close">×</button>
   <div class="ba-lb-inner">
-    <img id="ba-lb-img" src="" alt="관리 전후 확대 사진">
+    <img id="ba-lb-img" src="" alt="관리 전후 확대 사진" data-en-alt="Enlarged before &amp; after photo">
     <div class="ba-lb-bar">
-      <button type="button" class="ba-lb-btn" onclick="stepLightbox(-1)" aria-label="이전 사진">‹</button>
+      <button type="button" class="ba-lb-btn" onclick="stepLightbox(-1)" aria-label="이전 사진" data-en-aria="Previous photo">‹</button>
       <span id="ba-lb-counter">1 / 12</span>
-      <button type="button" class="ba-lb-btn" onclick="stepLightbox(1)" aria-label="다음 사진">›</button>
+      <button type="button" class="ba-lb-btn" onclick="stepLightbox(1)" aria-label="다음 사진" data-en-aria="Next photo">›</button>
     </div>
   </div>
 </div>
 
+
+<script>
+  /* ---------- KO / EN language switcher (sessionStorage: per device, per session) ---------- */
+  (function () {
+    var LANG_KEY = "ruea_lang";
+
+    function readParam() {
+      try {
+        var m = /[?&]lang=(en|ko)(?:&|#|$)/i.exec(window.location.search || "");
+        return m ? m[1].toLowerCase() : null;
+      } catch (e) { return null; }
+    }
+    function readSaved() {
+      try {
+        var v = sessionStorage.getItem(LANG_KEY);
+        return (v === "en" || v === "ko") ? v : null;
+      } catch (e) { return null; }
+    }
+    function save(lang) {
+      try { sessionStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    }
+    function collect() {
+      var nodes = document.querySelectorAll("[data-en], [data-en-aria], [data-en-alt]");
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        el.__rueaKo = {
+          html: el.innerHTML,
+          hasAria: el.hasAttribute("data-en-aria"),
+          aria: el.getAttribute("aria-label"),
+          hasAlt: el.hasAttribute("data-en-alt"),
+          alt: el.getAttribute("alt")
+        };
+      }
+    }
+    function applyLang(lang) {
+      var isEn = lang === "en";
+      document.documentElement.lang = isEn ? "en" : "ko";
+      var nodes = document.querySelectorAll("[data-en], [data-en-aria], [data-en-alt]");
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        var ko = el.__rueaKo;
+        if (!ko) continue;
+        if (el.hasAttribute("data-en")) {
+          el.innerHTML = isEn ? el.getAttribute("data-en") : ko.html;
+        }
+        if (ko.hasAria) {
+          var aria = isEn ? el.getAttribute("data-en-aria") : ko.aria;
+          if (aria === null) el.removeAttribute("aria-label");
+          else el.setAttribute("aria-label", aria);
+        }
+        if (ko.hasAlt) {
+          var alt = isEn ? el.getAttribute("data-en-alt") : ko.alt;
+          if (alt === null) el.removeAttribute("alt");
+          else el.setAttribute("alt", alt);
+        }
+      }
+      var btns = document.querySelectorAll(".lang-btn");
+      for (var j = 0; j < btns.length; j++) {
+        var on = btns[j].getAttribute("data-lang") === lang;
+        btns[j].classList.toggle("is-active", on);
+        btns[j].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+    function setLang(lang) {
+      if (lang !== "en" && lang !== "ko") return;
+      applyLang(lang);
+      save(lang);
+    }
+    window.setLang = setLang;
+
+    collect();
+    var paramLang = readParam();
+    var initial = paramLang || readSaved() || "ko";
+    if (paramLang) save(paramLang);
+    applyLang(initial);
+  })();
+</script>
 </body>
 </html>
