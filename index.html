@@ -926,6 +926,17 @@ body {
   word-break: keep-all;
 }
 
+/* Butter-yellow highlighter underline for key review phrases */
+.review-body mark.rev-hl {
+  background: linear-gradient(to bottom, transparent 64%, rgba(246, 224, 138, 0.72) 64%, rgba(246, 224, 138, 0.72) 94%, transparent 94%);
+  color: var(--ink);
+  font-weight: 500;
+  padding: 0 2px;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 .more-link-row {
   margin-top: 12px;
   text-align: center;
@@ -1798,7 +1809,7 @@ html[lang="en"] .quick-nav a { padding: 0 11px; font-size: 12.5px; }
           </div>
           <span class="review-source" data-en="Naver">네이버</span>
         </div>
-        <p class="review-body" data-en="When the weather turned cold, my skin got rough, makeup started flaking, and it felt sensitive, so I came back after a long while. My skin has been very dry lately, so we focused on hydration, and they checked the products and routine I normally use. I love that they start with what my skin actually needs instead of piling on treatments.">날씨가 추워지니까 피부가 거칠고 화장도 들뜨고 예민해져서 오랜만에 재방문했어요. 요즘 많이 건조한 상태라 수분 위주로 관리받고 평소 쓰는 제품이나 방법도 다시 체크해주셨어요. 무조건 많이 하기보다 지금 피부에 필요한 것부터 해주시는 게 매번 좋아요.</p>
+        <p class="review-body" data-en="When the weather turned cold, my skin got rough, makeup started flaking, and it felt sensitive, so I came back after a long while. My skin has been very dry lately, so we focused on hydration, and they checked the products and routine I normally use. I love that &lt;mark class=&quot;rev-hl&quot;&gt;they start with what my skin actually needs instead of piling on treatments.&lt;/mark&gt;">날씨가 추워지니까 피부가 거칠고 화장도 들뜨고 예민해져서 오랜만에 재방문했어요. 요즘 많이 건조한 상태라 수분 위주로 관리받고 평소 쓰는 제품이나 방법도 다시 체크해주셨어요. <mark class="rev-hl">무조건 많이 하기보다 지금 피부에 필요한 것부터 해주시는 게 매번 좋아요.</mark></p>
       </article>
 
       <article class="review-card" data-source="naver">
@@ -1809,7 +1820,7 @@ html[lang="en"] .quick-nav a { padding: 0 11px; font-size: 12.5px; }
           </div>
           <span class="review-source" data-en="Naver">네이버</span>
         </div>
-        <p class="review-body" data-en="Already my third visit! This is the place I think of whenever my skin is sensitive or acting up. Each time, she carefully checks my skin and tailors the care to what I need, so I trust her completely. With the décolleté and scalp massage included, I leave feeling truly rested.">벌써 3번째 재방문이에요! 피부가 예민하거나 상태가 안 좋을 때마다 생각나는 곳. 방문할 때마다 상태를 꼼꼼하게 봐주시고 필요한 관리로 맞춰주셔서 믿고 맡기고 있어요. 데콜테랑 두피마사지까지 받고 나면 제대로 쉬다 온 기분이에요.</p>
+        <p class="review-body" data-en="Already my third visit! &lt;mark class=&quot;rev-hl&quot;&gt;This is the place I think of whenever my skin is sensitive or acting up.&lt;/mark&gt; Each time, she carefully checks my skin and tailors the care to what I need, so I trust her completely. With the décolleté and scalp massage included, I leave feeling truly rested.">벌써 3번째 재방문이에요! <mark class="rev-hl">피부가 예민하거나 상태가 안 좋을 때마다 생각나는 곳.</mark> 방문할 때마다 상태를 꼼꼼하게 봐주시고 필요한 관리로 맞춰주셔서 믿고 맡기고 있어요. 데콜테랑 두피마사지까지 받고 나면 제대로 쉬다 온 기분이에요.</p>
       </article>
 
       <article class="review-card" data-source="naver">
@@ -1820,7 +1831,7 @@ html[lang="en"] .quick-nav a { padding: 0 11px; font-size: 12.5px; }
           </div>
           <span class="review-source" data-en="Naver">네이버</span>
         </div>
-        <p class="review-body" data-en="Maybe it’s thanks to the Verdoso care, but my skin has really calmed down! I’d been very irritated and kept getting soothing treatments, and it has improved so much. The little bumps have settled too—I’m so happy. I’ll come back to calm my skin again after my honeymoon!">베르도소 관리 덕분인가 진짜 피부 진정됐어요! 자극을 너무 많이 받아서 진정관리만 계속 해주고 있어서 그런지 많이 좋아졌어요. 좁쌀도 들어가고 너무 좋아요. 신혼여행 다녀와서 또 진정시키러 올게요!</p>
+        <p class="review-body" data-en="Maybe it’s thanks to the Verdoso care, but my skin has really calmed down! &lt;mark class=&quot;rev-hl&quot;&gt;I’d been very irritated and kept getting soothing treatments, and it has improved so much.&lt;/mark&gt; The little bumps have settled too—I’m so happy. I’ll come back to calm my skin again after my honeymoon!">베르도소 관리 덕분인가 진짜 피부 진정됐어요! <mark class="rev-hl">자극을 너무 많이 받아서 진정관리만 계속 해주고 있어서 그런지 많이 좋아졌어요.</mark> 좁쌀도 들어가고 너무 좋아요. 신혼여행 다녀와서 또 진정시키러 올게요!</p>
       </article>
 
       <article class="review-card" data-source="naver">
@@ -1831,7 +1842,7 @@ html[lang="en"] .quick-nav a { padding: 0 11px; font-size: 12.5px; }
           </div>
           <span class="review-source" data-en="Naver">네이버</span>
         </div>
-        <p class="review-body" data-en="She cared for my skin carefully all the way down to my neck, so gently and painlessly, and the next day my makeup sat perfectly. I had the carboxy (Tokfting) therapy, and the cool décolleté and scalp massage during the mask is pure bliss.">목까지 꼼꼼하게 관리해주시고 아프지 않게 섬세하게 케어해주셨는데 다음 날 화장도 완전 잘 먹었어요! 카복시(톡프팅) 테라피 받았는데 팩하는 동안 해주시는 시원한 데콜테와 두피마사지까지 곁들여 받으면 진짜 극락이에요.</p>
+        <p class="review-body" data-en="She cared for my skin carefully all the way down to my neck, &lt;mark class=&quot;rev-hl&quot;&gt;so gently and painlessly, and the next day my makeup sat perfectly.&lt;/mark&gt; I had the carboxy (Tokfting) therapy, and the cool décolleté and scalp massage during the mask is pure bliss.">목까지 꼼꼼하게 관리해주시고 <mark class="rev-hl">아프지 않게 섬세하게 케어해주셨는데 다음 날 화장도 완전 잘 먹었어요!</mark> 카복시(톡프팅) 테라피 받았는데 팩하는 동안 해주시는 시원한 데콜테와 두피마사지까지 곁들여 받으면 진짜 극락이에요.</p>
       </article>
 
       <article class="review-card" data-source="naver">
@@ -1842,7 +1853,7 @@ html[lang="en"] .quick-nav a { padding: 0 11px; font-size: 12.5px; }
           </div>
           <span class="review-source" data-en="Naver">네이버</span>
         </div>
-        <p class="review-body" data-en="It was my first time at a beauty salon and everything felt new, but she explained it all so clearly and even adjusted my home-care routine for me—I really appreciated it. I had the Vita care line, and my complexion became so clear and my skin got that bouncy glow. I can’t wait to go back!">뷰티샵 처음이라 낯설었는데 원장님께서 쉽게 이해할 수 있게 설명해주시고 홈케어 방법부터 루틴까지 수정해주셔서 정말 좋았어요. 비타케어라인으로 받았는데 정말 안색이 맑아지고 피부에 탱글광이 돌아서 얼른 또 받으러 가고 싶어요!</p>
+        <p class="review-body" data-en="It was my first time at a beauty salon and everything felt new, but she explained it all so clearly and even &lt;mark class=&quot;rev-hl&quot;&gt;adjusted my home-care routine for me—I really appreciated it.&lt;/mark&gt; I had the Vita care line, and my complexion became so clear and my skin got that &lt;mark class=&quot;rev-hl&quot;&gt;bouncy glow&lt;/mark&gt;. I can’t wait to go back!">뷰티샵 처음이라 낯설었는데 원장님께서 쉽게 이해할 수 있게 설명해주시고 <mark class="rev-hl">홈케어 방법부터 루틴까지 수정해주셔서 정말 좋았어요.</mark> 비타케어라인으로 받았는데 정말 안색이 맑아지고 피부에 <mark class="rev-hl">탱글광</mark>이 돌아서 얼른 또 받으러 가고 싶어요!</p>
       </article>
 
       <article class="review-card" data-source="kakao">
@@ -1853,7 +1864,7 @@ html[lang="en"] .quick-nav a { padding: 0 11px; font-size: 12.5px; }
           </div>
           <span class="review-source" data-en="KakaoMap">카카오맵</span>
         </div>
-        <p class="review-body" data-en="I found this place while looking for a skin care salon, and it was so comfortable and lovely. They gave a thorough consultation, and the treatment was peaceful and quiet. The space is clean and cozy, so I’ll definitely be back^^">피부관리 받을 곳 찾다가 방문했는데 편하고 좋았어요. 상담도 꼼꼼하게 해주시고 관리도 조용하게 받을 수 있는 곳이었어요! 매장도 깔끔하고 아늑해서 다음에 또 방문할 것 같아요^^</p>
+        <p class="review-body" data-en="I found this place while looking for a skin care salon, and it was so comfortable and lovely. &lt;mark class=&quot;rev-hl&quot;&gt;They gave a thorough consultation, and the treatment was peaceful and quiet.&lt;/mark&gt; The space is clean and cozy, so I’ll definitely be back^^">피부관리 받을 곳 찾다가 방문했는데 편하고 좋았어요. <mark class="rev-hl">상담도 꼼꼼하게 해주시고 관리도 조용하게 받을 수 있는 곳이었어요!</mark> 매장도 깔끔하고 아늑해서 다음에 또 방문할 것 같아요^^</p>
       </article>
     </div>
 
